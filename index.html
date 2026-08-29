@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nizami Albaseet Establishment for Information Technology</title>
+<meta name="description" content="Nizami Albaseet Establishment for Information Technology. Dammam, Saudi Arabia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F1EAE0;
+    --sand-line: #DCD0BE;
+    --ink: #201B16;
+    --ink-soft: #6B6156;
+    --petrol: #0E3F52;
+    --rust: #A85C32;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, var(--sand-line) 39px, var(--sand-line) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, var(--sand-line) 39px, var(--sand-line) 40px);
+    background-size: 40px 40px;
+  }
+
+  /* registration marks, corner crosshairs */
+  .reg {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+  .reg::before, .reg::after {
+    content: '';
+    position: absolute;
+    background: var(--ink-soft);
+  }
+  .reg::before { width: 100%; height: 1px; top: 50%; left: 0; }
+  .reg::after { height: 100%; width: 1px; left: 50%; top: 0; }
+  .reg-tl { top: 22px; left: 22px; }
+  .reg-tr { top: 22px; right: 22px; }
+  .reg-bl { bottom: 22px; left: 22px; }
+  .reg-br { bottom: 22px; right: 22px; }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.75rem clamp(1.75rem, 6vw, 4.5rem) 1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .wordmark {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 260px;
+  }
+
+  .status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--petrol);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 2rem clamp(1.75rem, 6vw, 4.5rem) 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero {
+    max-width: 760px;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero { animation: none; opacity: 1; transform: none; }
+  }
+
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--petrol);
+    font-weight: 500;
+    margin: 0 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .eyebrow .rule {
+    width: 28px;
+    height: 1px;
+    background: var(--petrol);
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(2.3rem, 5.4vw, 3.7rem);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    margin: 0 0 1.6rem;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--petrol);
+  }
+
+  .lede {
+    font-size: 1.12rem;
+    line-height: 1.68;
+    color: var(--ink-soft);
+    max-width: 56ch;
+    margin: 0 0 3rem;
+  }
+
+  .index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--sand-line);
+    max-width: 620px;
+  }
+
+  .index-item {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .index-num {
+    font-size: 0.68rem;
+    color: var(--rust);
+    letter-spacing: 0.05em;
+  }
+
+  .index-label {
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-top: 0.3rem;
+  }
+
+  .coords {
+    position: fixed;
+    right: 26px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: right center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    z-index: 2;
+  }
+
+  footer {
+    padding: 1.5rem clamp(1.75rem, 6vw, 4.5rem) 2.25rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    position: relative;
+    z-index: 2;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+
+  footer a {
+    color: var(--petrol);
+    text-decoration: none;
+  }
+
+  footer a:hover, footer a:focus-visible {
+    text-decoration: underline;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--petrol);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .coords { display: none; }
+    .reg { display: none; }
+  }
+</style>
+</head>
+<body>
+  <span class="reg reg-tl"></span>
+  <span class="reg reg-tr"></span>
+  <span class="reg reg-bl"></span>
+  <span class="reg reg-br"></span>
+  <span class="coords">26.4207&deg;N&nbsp;&nbsp;50.0888&deg;E&nbsp;&nbsp;&middot;&nbsp;&nbsp;DAMMAM</span>
+
+  <header>
+    <span class="wordmark">NIZAMI ALBASEET<br>ESTABLISHMENT FOR<br>INFORMATION TECHNOLOGY</span>
+    <span class="status">Operating</span>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow"><span class="rule"></span>INFORMATION TECHNOLOGY, DAMMAM</p>
+      <h1>Software built with <em>care</em>,<br>for businesses that need it done right.</h1>
+      <p class="lede">
+        Nizami Albaseet Establishment for Information Technology designs and
+        builds software products and platforms, from early architecture
+        through to production systems that hold up under real use.
+      </p>
+      <div class="index">
+        <div class="index-item">
+          <p class="index-num">01</p>
+          <p class="index-label">Software &amp; platform development</p>
+        </div>
+        <div class="index-item">
+          <p class="index-num">02</p>
+          <p class="index-label">Dammam, Saudi Arabia</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Nizami Albaseet Establishment for Information Technology</span>
+  </footer>
+</body>
+</html>
